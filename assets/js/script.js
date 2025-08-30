@@ -22,6 +22,24 @@ const modalContainer = document.querySelector("[data-modal-container]");
 const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
 const overlay = document.querySelector("[data-overlay]");
 
+// Only run modal code if modalContainer exists
+if (modalContainer && modalCloseBtn && overlay) {
+
+  testimonialsItem.forEach((item) => {
+    item.addEventListener("click", () => {
+      modalContainer.classList.add("active");
+    });
+  });
+
+  modalCloseBtn.addEventListener("click", () => {
+    modalContainer.classList.remove("active");
+  });
+
+  overlay.addEventListener("click", () => {
+    modalContainer.classList.remove("active");
+  });
+
+}
 // modal variable
 const modalImg = document.querySelector("[data-modal-img]");
 const modalTitle = document.querySelector("[data-modal-title]");
